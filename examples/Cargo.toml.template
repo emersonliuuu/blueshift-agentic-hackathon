@@ -1,0 +1,41 @@
+# Template Cargo.toml for Blueshift Hackathon Programs
+#
+# CRITICAL REQUIREMENTS:
+# 1. Use anchor-lang = "0.32.1"
+# 2. DO NOT add solana-program as a separate dependency (it's included with anchor-lang)
+# 3. Keep dependencies minimal to reduce binary size
+
+[package]
+name = "your-program-name"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "your_program_name"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+
+[dependencies]
+# REQUIRED: Use exactly version 0.32.1
+anchor-lang = "0.32.1"
+
+# Optional: Only add if you need SPL token functionality
+# anchor-spl = "0.32.1"
+
+# Optional: Only add if you need additional features
+# borsh = "0.10.3"
+
+# ANTI-PATTERNS - DO NOT ADD:
+# solana-program = "..." # Already included in anchor-lang!
+# solana-sdk = "..."     # Not needed for programs
+
+[dev-dependencies]
+# Only needed for testing
+# anchor-client = "0.32.1"
+# solana-program-test = "1.18"
