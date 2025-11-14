@@ -1,15 +1,21 @@
 {
-  "name": "ai-hackathon-sample-agent",
+  "name": "blueshift-agentic-hackathon",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "LangChain-based AI agent for the Blueshift Agentic Hackathon - Solves Solana programming challenges with CU optimization",
+  "main": "src/index.ts",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "start": "tsx src/index.ts"
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm typecheck",
+    "clean": "rm -rf artifacts node_modules",
+    "clean:artifacts": "rm -rf artifacts",
+    "setup:check": "tsx scripts/check-setup.ts",
+    "wallet:generate": "tsx scripts/generate-wallet.ts"
   },
-  "keywords": [],
+  "keywords": ["solana", "anchor", "langchain", "ai", "agent", "hackathon", "blueshift", "compute-units", "optimization"],
   "author": "Blueshift Labs",
   "license": "ISC",
   "packageManager": "pnpm@10.16.1",
